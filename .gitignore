@@ -66,3 +66,6 @@ htmlcov/
 
 # --- Jupyter (if used for experimentation) ---
 *.ipynb_checkpoints/
+
+models/
+
