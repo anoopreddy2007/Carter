@@ -13,6 +13,7 @@ from dataclasses import dataclass, field
 from typing import Any, Optional
 
 from carter.tools.registry import ToolRegistry, ToolSchema
+from carter.tools.web import web_search
 from carter.tools.list_files import list_files
 from carter.tools.read_file import read_file
 from carter.tools.memory import save_note, search_notes
@@ -189,6 +190,22 @@ class AgentLoop:
             args={},
             handler=lambda: get_system_status(self.cfg),
         ))
+
+        # web_search (opt-in only when network.enabled is true)
+        if get(self.cfg, "network", "enabled", default=False):
+            max_web_results = get(self.cfg, "network", "max_results", default=3)
+            reg.register(ToolSchema(
+                name="web_search",
+                description="Search the public web for up-to-date factual information to answer questions.",
+                args={
+                    "query": {
+                        "type": "string",
+                        "required": True,
+                        "description": "The search query string.",
+                    }
+                },
+                handler=lambda query: web_search(query, max_results=max_web_results),
+            ))
 
         return reg
 
