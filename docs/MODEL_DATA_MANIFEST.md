@@ -31,3 +31,6 @@ git commit -m "docs(ops): add offline kit recovery and clean restore guide"
 - Custom ML Model: IsolationForest anomaly detector trained on synthetic 5-feature telemetry (seed=42)
 - LoRA Adapter Config: r=8, alpha=16, target_modules=[q_proj, v_proj], seq_len=512 (stored separately in artifacts/adapters/)
 - Educational Scratch Model: Decoder-only NumPy Transformer with CharTokenizer (vocab=75, block_size=64, n_embd=64; educational demo only)
+
+- Conversational LoRA Adapter (chatbot_v1): Trained on 1,000 instruction-response pairs (=8, lpha=16, max_seq_length=384, 2 epochs on RTX 3050 CUDA) and merged at server startup.
+
